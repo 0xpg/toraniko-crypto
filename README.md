@@ -72,4 +72,4 @@ this is a research model, not an execution engine. token histories are short, ca
 
 ## license
 
-mit
+mit licensed. see [LICENSE](LICENSE).
