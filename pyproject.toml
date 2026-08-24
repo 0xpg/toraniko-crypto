@@ -3,16 +3,16 @@ requires = ["poetry-core"]
 build-backend = "poetry.core.masonry.api"
 
 [tool.poetry]
-name = "toraniko"
-version = "1.1.0"
-description = "A multi-factor equity risk model for quantitative trading."
-authors = ["0xfdf <0xfdf@implies.com>"]
-maintainers = ["0xfdf <0xfdf@implies.com>"]
+name = "toraniko-crypto"
+version = "0.1.0"
+description = "A multi-factor crypto risk model for systematic trading."
+authors = ["Panatagama <72969875+0xpanatagama@users.noreply.github.com>"]
+maintainers = ["Panatagama <72969875+0xpanatagama@users.noreply.github.com>"]
 license = "MIT"
 readme = "README.md"
-homepage = "https://github.com/0xfdf/toraniko"
-repository = "https://github.com/0xfdf/toraniko"
-keywords = ["risk", "model", "portfolio", "optimization", "factor", "quant", "quantitative", "finance", "trading"]
+homepage = "https://github.com/0xpg/toraniko-crypto"
+repository = "https://github.com/0xpg/toraniko-crypto"
+keywords = ["crypto", "risk", "model", "portfolio", "factor", "quantitative", "trading"]
 classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Science/Research",
@@ -33,10 +33,10 @@ polars = "~1.0.0"
 pytest = "~7.4.4"
 
 [tool.poetry.urls]
-homepage = "https://github.com/0xfdf/toraniko"
-repository = "https://github.com/0xfdf/toraniko"
-issues = "https://github.com/0xfdf/toraniko/issues"
-changelog = "https://github.com/0xfdf/toraniko/releases"
+homepage = "https://github.com/0xpg/toraniko-crypto"
+repository = "https://github.com/0xpg/toraniko-crypto"
+issues = "https://github.com/0xpg/toraniko-crypto/issues"
+changelog = "https://github.com/0xpg/toraniko-crypto/releases"
 
 [tool.ruff]
 line-length = 120

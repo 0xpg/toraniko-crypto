@@ -103,6 +103,66 @@ def factor_sze(
         raise ValueError("`mkt_cap_df` must have 'date', 'symbol' and 'market_cap' columns") from e
 
 
+def factor_liq(
+    volume_df: pl.DataFrame | pl.LazyFrame,
+    trailing_periods: int = 30,
+) -> pl.LazyFrame:
+    """Estimate liquidity scores from trailing mean dollar volume."""
+    try:
+        return (
+            volume_df.lazy()
+            .sort("date")
+            .with_columns(
+                pl.col("dollar_volume").rolling_mean(trailing_periods).over("symbol").log().alias("liq_score")
+            )
+            .select("date", "symbol", center_xsection("liq_score", "date", True).alias("liq_score"))
+        )
+    except AttributeError as e:
+        raise TypeError("`volume_df` must be a Polars DataFrame or LazyFrame") from e
+    except pl_exc.ColumnNotFoundError as e:
+        raise ValueError("`volume_df` must have 'date', 'symbol' and 'dollar_volume' columns") from e
+
+
+def factor_vol(
+    returns_df: pl.DataFrame | pl.LazyFrame,
+    trailing_periods: int = 30,
+) -> pl.LazyFrame:
+    """Estimate realized volatility scores from trailing returns."""
+    try:
+        return (
+            returns_df.lazy()
+            .sort("date")
+            .with_columns(
+                pl.col("asset_returns").rolling_std(trailing_periods).over("symbol").alias("vol_score")
+            )
+            .select("date", "symbol", center_xsection("vol_score", "date", True).alias("vol_score"))
+        )
+    except AttributeError as e:
+        raise TypeError("`returns_df` must be a Polars DataFrame or LazyFrame") from e
+    except pl_exc.ColumnNotFoundError as e:
+        raise ValueError("`returns_df` must have 'date', 'symbol' and 'asset_returns' columns") from e
+
+
+def factor_carry(
+    funding_df: pl.DataFrame | pl.LazyFrame,
+    trailing_periods: int = 21,
+) -> pl.LazyFrame:
+    """Estimate carry scores from trailing mean perpetual funding rates."""
+    try:
+        return (
+            funding_df.lazy()
+            .sort("date")
+            .with_columns(
+                pl.col("funding_rate").rolling_mean(trailing_periods).over("symbol").alias("carry_score")
+            )
+            .select("date", "symbol", center_xsection("carry_score", "date", True).alias("carry_score"))
+        )
+    except AttributeError as e:
+        raise TypeError("`funding_df` must be a Polars DataFrame or LazyFrame") from e
+    except pl_exc.ColumnNotFoundError as e:
+        raise ValueError("`funding_df` must have 'date', 'symbol' and 'funding_rate' columns") from e
+
+
 def factor_val(value_df: pl.DataFrame | pl.LazyFrame, winsorize_features: float | None = None) -> pl.LazyFrame:
     """Estimate rolling symbol by symbol value factor scores using price ratios.
 
